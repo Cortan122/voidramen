@@ -11,6 +11,7 @@ menupopup:not(.in-menulist) > menu {
   --tab-min-height: 28px !important;
   --tabstrip-min-height: 28px !important;
   --urlbar-min-height: 25px !important;
+  --urlbar-height: 24px !important;
   --tab-inline-padding: 6px !important;
 }
 
@@ -51,6 +52,8 @@ menupopup:not(.in-menulist) > menu {
 #context-sendlinktodevice, /* Send Link to Device */
 #context-bookmarklink, /* Bookmark Link */
 #context-savelink, /* Save Link As... */
+#context-copy-link-to-highlight, /* Copy Link to Highlight */
+#context-copy-clean-link-to-highlight, /* Copy Clean Link to Highlight */
 #context-sep-setbackground, #context-setDesktopBackground, /* Set Image as Desktop Background... */
 #context-inspect-a11y /* Inspect Accessibility Properties */
 {
@@ -82,4 +85,44 @@ menupopup:not(.in-menulist) > menu {
 
 #nav-bar {
   box-shadow: none !important;
+}
+
+/*** Undo Firefox Nova rounding and taller address bar (Dec 2026) ***/
+:root {
+  --tab-icon-margin-inline-end: 3.5px !important;
+  --popup-border-radius: 10px !important;
+  --button-border-radius: 7px !important;
+  --urlbar-inner-border-radius: 6px !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --tab-margin-overflow-clip: 1px !important;
+  --urlbarview-padding: .7rem !important;
+  --urlbarview-row-gutter: 0px !important;
+  --panel-menuitem-border-radius: 0px !important;
+  --panel-menuitem-padding: 3px 8px !important;
+}
+
+#urlbar-container {
+  padding-block: 0 !important;
+}
+
+.tab-icon-image {
+  border-radius: 2px !important;
+  filter: drop-shadow(0px 0px 2px #fff) !important;
+}
+
+.tab-content {
+  padding: 0 4px 0 5px !important;
+}
+
+.urlbarView-type-icon {
+  display: none !important;
+}
+.urlbarView-favicon {
+  mask-image: unset !important;
+}
+.tab-close-button {
+  border-radius: 9999px !important;
+}
+#tabs-newtab-button {
+  --toolbarbutton-border-radius: 9999px !important;
 }
