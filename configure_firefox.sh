@@ -16,8 +16,15 @@ if [ "$profile/persdict.dat" -ot "$presdict" ]; then
   cp -u "$presdict" ~/"$presdict"
 fi
 
+cpvu() {
+  mkdir -pv -- "$(dirname -- "$2")"
+  cp -vu -- "$1" "$2"
+}
+
 cp -vu "$presdict" "$profile/persdict.dat"
-cp -vu "$presdict" ~/.local/share/TelegramDesktop/tdata/dictionaries/custom
+cpvu "$presdict" ~/.local/share/TelegramDesktop/tdata/dictionaries/custom
+cpvu "$presdict" ~/.config/enchant/en_US.dic
+sort -u "$presdict" > ~/.config/Signal/"Custom Dictionary.txt"
 
 # converting the dict for sublime text
 presdict_subl=~/.config/sublime-text/Packages/Persdict/Preferences.sublime-settings

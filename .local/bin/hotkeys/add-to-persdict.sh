@@ -20,7 +20,7 @@ elif [[ "${#selection}" -lt 3 ]]; then
 elif ! [[ $selection =~ ^[[:alnum:]-]*$ ]]; then
   notify-send "📕 Persdict" "String '<span color=\"#f00\">$selection</span>' is not alphanumeric"
 else
-  if grep -F -- "$selection" "$persdict"; then
+  if grep -Fx -- "$selection" "$persdict"; then
     notify-send "📘 Persdict" "Word '<span color=\"#f80\">$selection</span>' already added"
     exit
   fi
