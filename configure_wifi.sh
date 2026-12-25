@@ -101,10 +101,10 @@ print_wifi() {
   wpa_passphrase "$(pass "$1"-wifi-name)" "$(pass "$1"-wifi-pass)"
 }
 
-print_39c3() {
+print_congress() {
   cat <<EOF
 network={
-  ssid="39C3"
+  ssid="40C3"
   key_mgmt=WPA-EAP
   eap=TTLS
   identity="allowany"
@@ -137,6 +137,7 @@ update_config=1
 
 EOF
   parse_qrcode
+  print_congress
   print_wifi "fairphone"
   # print_wifi "redmi-T9"
   print_wifi "fritzbox"
